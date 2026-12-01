@@ -1,2 +1,31 @@
-# Realtime-deepfake-video-detection-system-using-temporal-inconsistencies
-This project is centered on the detection of deepfake images and real-time deepfake video frames using a fine-tuned Convolutional Neural Network model, trained on widely used datasets such as FaceForensics++ and Celeb-DF. 
+# Real-Time Deepfake Video Detection Using Temporal Inconsistencies
+
+A deep learning and computer vision project for detecting manipulated images and real-time deepfake video frames using a fine-tuned **EfficientNet-B0** Convolutional Neural Network (CNN), face detection with **MTCNN** (with full-frame fallback), probability calibration, threshold optimization, and a **Flask** web/webcam interface.
+
+## Overview
+Deepfake videos often introduce subtle visual artifacts, unnatural motion transitions, and frame-to-frame temporal inconsistencies. This system extracts facial regions across frames, evaluates predictions with temporal smoothing and calibrated probabilities, and classifies inputs as **Real** or **Fake** with confidence scores.
+
+## Datasets & Storage Note
+- **Datasets Referenced:** FaceForensics++ and Celeb-DF (along with balanced/augmented validation splits).
+- **Storage Note:** Large raw datasets and model weight files were removed locally to save storage space, while the full preprocessing, training, calibration, evaluation, and inference code—along with the project report (`cp1.pdf`)—is included in this repository.
+
+## Results & Evaluation
+Evaluated across validation testing (including a 1,600-image batch validation set) with probability calibration and threshold tuning (optimal threshold around `0.0201`):
+- **Validation Accuracy:** ~84.69%
+- **AUC-ROC Score:** ~0.9471
+- **Best F1-Score:** ~0.8549
+
+![Training Curves](training_curves.png)
+
+## Key Pipeline Files
+- `00-video_to_image.py` & `01-crop_faces.py`: Frame extraction and face cropping
+- `02-fake_real_dataset.py`: Dataset preparation
+- `03-train_model.py` & `fine_tune_balanced_v2.py`: CNN training and fine-tuning
+- `calibrate_probs.py` & `find_and_write_best_threshold.py`: Probability calibration and threshold optimization
+- `evaluate_model.py`: Model evaluation
+- `detect_image.py`, `detect_video.py`, `detect_realtime.py`: Image, video, and webcam inference
+- `app.py`: Flask web application
+- `cp1.pdf`: Full VTU Major Project report (architecture, test cases, and error analysis)
+```[cite: 1, 2, 3, 4, 5, 10, 22, 31, 32, 33]
+
+<FollowUp label="Want help adding repository topics, pinning the repo, and updating your GitHub profile bio?" query="How do I add topics, pin this repository, and update my GitHub profile bio for my application?"/>
