@@ -6,8 +6,16 @@ A deep learning and computer vision project for detecting manipulated images and
 Deepfake videos often introduce subtle visual artifacts, unnatural motion transitions, and frame-to-frame temporal inconsistencies. This system extracts facial regions across frames, evaluates predictions with temporal smoothing and calibrated probabilities, and classifies inputs as **Real** or **Fake** with confidence scores.
 
 ## Datasets & Storage Note
-- **Datasets Referenced:** FaceForensics++ and Celeb-DF (along with balanced/augmented validation splits).
-- **Storage Note:** Large raw datasets and model weight files were removed locally to save storage space, while the full preprocessing, training, calibration, evaluation, and inference code—along with the project report (`cp1.pdf`)—is included in this repository.
+
+Raw datasets and large trained weight files are excluded from this repository due to GitHub file size limits and dataset licensing terms. Both benchmark datasets can be obtained directly from their official repositories:
+
+* **FaceForensics++** — [Official Repository & Access Instructions](https://github.com/ondyari/faceforensics)  
+  *Access:* Submit the dataset request form linked in the official repository to receive the download script and terms of use.
+* **Celeb-DF (v2)** — [Official Repository & Access Instructions](https://github.com/yuezunli/celeb-deepfakeforensics)  
+  *Access:* Complete the request form on the official repository page to receive the dataset download link.
+
+### Local Directory Setup
+Once downloaded, place the raw videos locally and run the preprocessing pipeline (`00-video_to_image.py`, `01-crop_faces.py`, and `02-fake_real_dataset.py`) to extract and balance facial frames. All training, calibration, evaluation code, training curves (`training_curves.png`), sample detection outputs (`outputs/`), and the full project report (`cp1.pdf`) are included in this repository.
 
 ## Results & Evaluation
 Evaluated across validation testing (including a 1,600-image batch validation set) with probability calibration and threshold tuning (optimal threshold around `0.0201`):
