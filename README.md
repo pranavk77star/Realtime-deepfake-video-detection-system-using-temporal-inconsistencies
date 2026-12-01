@@ -27,5 +27,3 @@ Evaluated across validation testing (including a 1,600-image batch validation se
 - `app.py`: Flask web application
 - `cp1.pdf`: Full VTU Major Project report (architecture, test cases, and error analysis)
 ```[cite: 1, 2, 3, 4, 5, 10, 22, 31, 32, 33]
-
-<FollowUp label="Want help adding repository topics, pinning the repo, and updating your GitHub profile bio?" query="How do I add topics, pin this repository, and update my GitHub profile bio for my application?"/>
